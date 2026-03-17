@@ -1,14 +1,9 @@
 # Batch-File-Copier
 一款基于 Windows 平台的批量文件复制工具，支持自动批量复制 + 模拟粘贴、手动快捷键触发复制，通过剪贴板 CF_HDROP 格式实现原生文件复制效果，适配任意支持文件粘贴的 Windows 程序，解决大文件夹分批复制文件的繁琐问题，尤其是微信一次只能发9张图
-├── set_clipboard_files()  # 核心：将文件列表写入剪贴板（CF_HDROP格式）
-├── BatchFileCopier  # 主类：管理批量复制状态和所有操作
-│   ├── _load_files()       # 加载文件夹内所有文件，校验路径
-│   ├── simulate_paste_and_enter()  # 模拟Ctrl+V粘贴和Enter按键
-│   ├── copy_next_batch()   # 复制下一批文件，支持自动/手动模式
-│   ├── auto_copy()         # 自动循环复制逻辑，定时器调用
-│   ├── start_auto_loop()   # 3秒延迟启动自动循环
-│   ├── stop()              # 停止所有操作，释放资源
-│   ├── on_press()          # 键盘按键回调，处理Enter/Esc
-│   ├── start_listener()    # 启动全局键盘监听
-│   ├── wait_for_stop()     # 主线程等待程序退出
-└── main()  # 程序入口：接收用户输入，初始化并启动程序
+操作系统：Windows（依赖 Windows API 和剪贴板相关接口，不支持 Linux/Mac）
+Python 版本：3.7 及以上
+依赖库：需安装以下第三方库pywin32 pynput
+按照控制台提示操作：
+输入需要复制的文件夹路径（可直接粘贴，自动去除首尾引号）
+输入每批复制的文件个数（直接回车默认 5 个 / 批）
+程序启动后，将需要粘贴文件的目标窗口置于前台，等待 3 秒自动开始循环操作
